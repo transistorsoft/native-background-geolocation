@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 4.9.2 &mdash; 2026-12-04
+- fix(WO-210): locations no longer stop in the middle of a drive because iOS couldn't tell for a moment what the device was doing (react-native-background-geolocation #2691). iOS then delivers a motion-activity sample that names no activity. Since 4.0 the SDK took a high-confidence one for "not moving" and began stop-detection, which discards every location, often for the whole `stopTimeout`. The SDK ignores these samples again, as 3.x did, so they no longer fire `activitychange` with `unknown`
+- fix(WO-210): a moving activity now ends stop-detection at medium confidence. Since 4.0 it had to reach `minimumActivityRecognitionConfidence` (default 70), and the SDK reports iOS's medium confidence as 66, so only a high-confidence `in_vehicle` could end it. The setting still applies to an activity that could begin a stop
+- fix(WO-210): with a `stopDetectionDelay` under 1000 ms (the default is 0), stop-detection now begins one `activityRecognitionInterval` (10 seconds by default) after the device is first detected as not moving, and only if it is still not moving. Since 4.0 a delay of 0 began it at once; 3.x waited, as the SDK does again. A longer delay also checks that the device is still not moving when it ends
+- fix(WO-210): `stopDetectionDelay` has been in milliseconds since 4.0, and was in minutes before. An app that upgrades straight from 3.x now has its saved value converted. A value from 1 to 999 logs a warning and is not changed, whether it comes from your app or was saved by an earlier 4.x. The log and `TSActivityConfig.h` now say milliseconds, where they said minutes and seconds
+
 ## 4.9.1 &mdash; 2026-11-25
 - fix: in the Swift API, ignoring the `EventSubscription` an `on*` method returns is now a compiler warning (`result of call to 'onHttp' is unused`). Releasing a subscription removes its listener, so `bgGeo.onHttp { … }` with the result ignored registered the listener and removed it on the same line, and the listener never fired. Keep the subscription for as long as you want events, e.g. in a property of a long-lived object: `.store(in: &subscriptions)` (WO-199)
 - feat: `EventSubscription.cancel()` removes the listener without waiting for the subscription to be released. Calling it again, or releasing the subscription afterwards, does nothing more (WO-199)
