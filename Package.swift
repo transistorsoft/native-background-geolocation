@@ -26,8 +26,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "TSLocationManager",
-            url: "https://github.com/transistorsoft/native-background-geolocation/releases/download/4.9.3/TSLocationManager.xcframework.zip",
-            checksum: "a237da0bd36c66ef606cc4807788fa0f6f0d71119d15cb84a5a9d12ff249055b"
+            url: "https://github.com/transistorsoft/native-background-geolocation/releases/download/4.10.0/TSLocationManager.xcframework.zip",
+            checksum: "a6aef21764367ba4888a997539efa8b030c36b05e75965cecf12d94601245d08"
         ),
 
         // Swift overlay that reexports the binary + TSBackgroundFetch

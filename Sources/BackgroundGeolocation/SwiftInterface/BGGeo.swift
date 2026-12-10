@@ -142,6 +142,25 @@ public class BGGeo {
 
     // MARK: - Geolocation
 
+    /// Fetch the device's current position.
+    ///
+    /// - Parameters:
+    ///   - timeout: Seconds to wait for a fix.
+    ///   - desiredAccuracy: Target horizontal accuracy, in meters.  A fix this accurate and no older than
+    ///     `maximumAge` returns at once.
+    ///   - maximumAge: Target age of the fix, in milliseconds.
+    ///   - samples: How many new fixes to sample before returning the best of them.  A cached fix the OS replays
+    ///     is not a new fix.
+    ///   - allowStale: When `true` (default), `maximumAge` is a target: with no new fix before the timeout, the
+    ///     newest cached fix, if there is one, is returned whatever its age, so check its timestamp.  When `false`,
+    ///     `maximumAge` is a limit: the call returns no cached fix older than `maximumAge` when it returns, and a fix
+    ///     taken during the call at any age; with no fix it may return by the timeout, it throws a timeout error
+    ///     (408).  Either way, when iOS reports a transient error during the call, such as `kCLErrorLocationUnknown`,
+    ///     and no fix follows within 5 seconds, the call ends then as at its timeout, except that with no fix to
+    ///     return it throws iOS's error.  A denied permission throws at once.
+    ///   - persist: Whether to persist the location.  When `nil`, `persistMode` decides.
+    ///   - label: Names the request in the logs.
+    ///   - extras: Merged into the returned location.
     public func getCurrentPosition(
         timeout: TimeInterval = 10,
         desiredAccuracy: CLLocationAccuracy = 5,
