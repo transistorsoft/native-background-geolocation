@@ -15744,16 +15744,28 @@ around a stationary location (for example, walking around a home).</p>
 <h3 id="stopdetectiondelay">stopDetectionDelay<a class="headerlink" href="#stopdetectiondelay" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">int</span><span class="o">?</span><span class="w"> </span><span class="n">stopDetectionDelay</span>
 </code></pre></div>
-<p><span class="platform-badge platform-badge--ios">iOS only</span> Delays the iOS stop-detection system from engaging after the device
-becomes stationary. Defaults to <code>0</code> (engage immediately). When the stop-detection system engages, location services are temporarily
-turned off and only the accelerometer is monitored. The delay timer starts
-when the device is detected as stationary and is cancelled if any movement
-is detected before it expires. Setting <code>stopDetectionDelay</code> to a non-zero
-value helps avoid false stops at traffic lights or brief pauses.</p>
+<p><span class="platform-badge platform-badge--ios">iOS only</span> Time in <strong>milliseconds</strong> to wait, once the device is detected as not
+moving, before the stop-detection system engages. Defaults to <code>0</code>.</p>
+<p>A delay helps avoid false stops at traffic lights or brief pauses. The SDK
+keeps recording locations during the delay, and cancels it when it detects a
+moving activity, such as <code>in_vehicle</code> or <code>on_foot</code>. A change of location
+alone does not cancel it.</p>
+<p>A delay under <code>1000</code>, including the default <code>0</code>, waits one
+<a href="./#activityrecognitioninterval">ActivityConfig.activityRecognitionInterval</a> (10 seconds by default)
+instead. Either way, stop-detection engages only if the device is still not
+moving when the wait ends.</p>
+<p>Once engaged, stop-detection lasts for <a href="../GeoConfig/#stoptimeout">GeoConfig.stopTimeout</a>, and new
+locations are normally discarded while it runs. It ends early when the SDK
+detects a moving activity. Otherwise the device becomes stationary.</p>
 <p>Enable <a href="../LoggerConfig/#debug">LoggerConfig.debug</a> to observe stop-detection in action —
-the SDK emits a sound effect and local notifications when location services
-toggle on and off.</p>
+the SDK emits a sound effect and local notifications as each stage begins.</p>
 <p><img alt="" src="https://dl.dropbox.com/scl/fi/fhkz97f9jl4omnv7y30by/ios-stop-detection-timing.png?rlkey=cvs9h2nnngmmz9bwh1vg3796g&amp;dl=1" /></p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Before version 5 (version 9 of the Capacitor plugin) this value was in
+<strong>minutes</strong>. Multiply an older value by <code>60000</code>: 2 minutes is <code>120000</code>. The
+SDK logs a warning when the value is between <code>1</code> and <code>999</code>.</p>
+</div>
 <h3 id="stoponstationary">stopOnStationary<a class="headerlink" href="#stoponstationary" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">bool</span><span class="o">?</span><span class="w"> </span><span class="n">stopOnStationary</span>
 </code></pre></div>

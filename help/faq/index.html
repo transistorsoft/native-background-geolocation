@@ -17342,7 +17342,7 @@
 <p>This is by design — the Philosophy of Operation. The SDK is motion-driven: it only requests location updates when the device is moving. When the device stops, the SDK transitions to the stationary state and stops firing location events. This saves battery significantly. Use <code>stopTimeout</code> (in minutes) to control how long the device must be stationary before the SDK confirms the stopped state. For periodic locations while stationary, use the companion <code>background-fetch</code> plugin (already included as a dependency) and call <code>BackgroundGeolocation.getCurrentPosition()</code> in its callback.</p>
 <hr />
 <h4 id="tracking-stops-after-brief-stops-during-a-trip">Tracking stops after brief stops during a trip.<a class="headerlink" href="#tracking-stops-after-brief-stops-during-a-trip" title="Permanent link">&para;</a></h4>
-<p>Increase <code>stopTimeout</code> to give the SDK more time before declaring the device stopped. The default is 5 minutes. For vehicle use cases, <code>stopTimeout: 10</code> or higher is common. You can also configure <code>activity.stopDetectionDelay</code> to introduce a delay before stop-detection evaluates.</p>
+<p>Increase <code>stopTimeout</code> to give the SDK more time before declaring the device stopped. The default is 5 minutes. For vehicle use cases, <code>stopTimeout: 10</code> or higher is common. On iOS, you can also set <code>activity.stopDetectionDelay</code>, in milliseconds, to delay stop-detection; <code>60000</code> is one minute.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:4"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><input id="__tabbed_2_4" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">TypeScript</label><label for="__tabbed_2_2">Dart</label><label for="__tabbed_2_3">Swift</label><label for="__tabbed_2_4">Kotlin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -17352,7 +17352,7 @@
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="nx">stopTimeout</span><span class="o">:</span><span class="w"> </span><span class="kt">10</span><span class="p">,</span>
 <a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="p">},</span>
 <a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">  </span><span class="nx">activity</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="nx">stopDetectionDelay</span><span class="o">:</span><span class="w"> </span><span class="kt">1</span><span class="p">,</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="nx">stopDetectionDelay</span><span class="o">:</span><span class="w"> </span><span class="kt">60000</span><span class="p">,</span>
 <a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">  </span><span class="p">},</span>
 <a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="p">});</span>
 </code></pre></div>
@@ -17364,7 +17364,7 @@
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="nl">stopTimeout:</span><span class="w"> </span><span class="m">10</span><span class="p">,</span>
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span><span class="p">),</span>
 <a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">  </span><span class="nl">activity:</span><span class="w"> </span><span class="n">bg</span><span class="p">.</span><span class="n">ActivityConfig</span><span class="p">(</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="nl">stopDetectionDelay:</span><span class="w"> </span><span class="m">1</span><span class="p">,</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="nl">stopDetectionDelay:</span><span class="w"> </span><span class="m">60000</span><span class="p">,</span>
 <a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">  </span><span class="p">),</span>
 <a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="p">));</span>
 </code></pre></div>
@@ -17373,7 +17373,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">let</span><span class="w"> </span><span class="nv">state</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">BGGeo</span><span class="p">.</span><span class="n">shared</span><span class="p">.</span><span class="n">ready</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">config</span><span class="w"> </span><span class="k">in</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="n">config</span><span class="p">.</span><span class="n">geolocation</span><span class="p">.</span><span class="n">distanceFilter</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">50</span>
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="n">config</span><span class="p">.</span><span class="n">geolocation</span><span class="p">.</span><span class="n">stopTimeout</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">10</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="n">config</span><span class="p">.</span><span class="n">activity</span><span class="p">.</span><span class="n">stopDetectionDelay</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="n">config</span><span class="p">.</span><span class="n">activity</span><span class="p">.</span><span class="n">stopDetectionDelay</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">60000</span>
 <a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="p">}</span>
 </code></pre></div>
 </div>
@@ -17381,8 +17381,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BGGeo</span><span class="p">.</span><span class="na">instance</span><span class="p">.</span><span class="na">ready</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="n">geolocation</span><span class="p">.</span><span class="na">distanceFilter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">50f</span>
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="n">geolocation</span><span class="p">.</span><span class="na">stopTimeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="n">activity</span><span class="p">.</span><span class="na">stopDetectionDelay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="p">}</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">}</span>
 </code></pre></div>
 </div>
 </div>

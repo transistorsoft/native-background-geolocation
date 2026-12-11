@@ -5905,6 +5905,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#allowstale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        allowStale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#desiredaccuracy" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -15366,6 +15377,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#allowstale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        allowStale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#desiredaccuracy" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -15460,11 +15482,17 @@
 <p>All fields are optional. The SDK always requests location from the native
 API at maximum accuracy (<a href="../DesiredAccuracy/#high">DesiredAccuracy.High</a>), regardless of the
 <code>desiredAccuracy</code> threshold set here.</p>
+<p>The call returns at once a location that meets both <code>desiredAccuracy</code> and
+<code>maximumAge</code>. Otherwise it collects up to <code>samples</code> new locations and
+returns the best of them. A location the device fixed before the call, such
+as the last known location the OS often delivers first, is never one of
+those samples. By default (<code>allowStale: true</code>) the call still returns such a
+location at the <code>timeout</code>, whatever its age, when no new one arrived.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">location</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">BackgroundGeolocation</span><span class="p">.</span><span class="nx">getCurrentPosition</span><span class="p">({</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nx">timeout</span><span class="o">:</span><span class="w"> </span><span class="kt">30</span><span class="p">,</span><span class="w">          </span><span class="c1">// seconds before giving up</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nx">maximumAge</span><span class="o">:</span><span class="w"> </span><span class="kt">5000</span><span class="p">,</span><span class="w">     </span><span class="c1">// accept a cached fix up to 5000 ms old</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nx">desiredAccuracy</span><span class="o">:</span><span class="w"> </span><span class="kt">10</span><span class="p">,</span><span class="w">  </span><span class="c1">// stop sampling when accuracy ≤ 10 m</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="nx">samples</span><span class="o">:</span><span class="w"> </span><span class="kt">3</span><span class="p">,</span><span class="w">           </span><span class="c1">// take up to 3 samples and pick the best</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nx">timeout</span><span class="o">:</span><span class="w"> </span><span class="kt">30</span><span class="p">,</span><span class="w">          </span><span class="c1">// seconds to wait for new locations</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nx">maximumAge</span><span class="o">:</span><span class="w"> </span><span class="kt">5000</span><span class="p">,</span><span class="w">     </span><span class="c1">// return at once a location ≤ 5000 ms old...</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nx">desiredAccuracy</span><span class="o">:</span><span class="w"> </span><span class="kt">10</span><span class="p">,</span><span class="w">  </span><span class="c1">// ...that is accurate to 10 m or better</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="nx">samples</span><span class="o">:</span><span class="w"> </span><span class="kt">3</span><span class="p">,</span><span class="w">           </span><span class="c1">// otherwise sample up to 3 new locations, return the best</span>
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="nx">extras</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="nx">route_id</span><span class="o">:</span><span class="w"> </span><span class="kt">123</span>
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">  </span><span class="p">}</span>
@@ -15472,12 +15500,41 @@ API at maximum accuracy (<a href="../DesiredAccuracy/#high">DesiredAccuracy.High
 </code></pre></div>
 <hr />
 <h2 id="members">Members<a class="headerlink" href="#members" title="Permanent link">&para;</a></h2>
+<h3 id="allowstale">allowStale<a class="headerlink" href="#allowstale" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nx">allowStale?</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
+</code></pre></div>
+<p>Whether the call may return a location the device fixed before the call
+that is older than <code>maximumAge</code>. Default <code>true</code>.</p>
+<ul>
+<li><code>true</code>: <code>maximumAge</code> and <code>desiredAccuracy</code> are targets. When no new
+  location arrives before the <code>timeout</code>, the call returns the last known
+  location, whatever its age, if the SDK has one. Check the returned
+  location's <code>timestamp</code>.</li>
+<li><code>false</code>: <code>maximumAge</code> is a limit. The call returns a location fixed
+  before it only when that location is no older than <code>maximumAge</code> at the
+  moment the call returns, and a new location at any age. With nothing it
+  may return, it rejects with a timeout error (<code>408</code>). That limits what can
+  come back; it does not promise that an older location is returned.</li>
+</ul>
+<p><code>desiredAccuracy</code> stays a target either way: a new location is returned
+even when it misses it.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1">// Return no location fixed before the call that is over 10 seconds old.</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kd">const</span><span class="w"> </span><span class="nx">location</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">BackgroundGeolocation</span><span class="p">.</span><span class="nx">getCurrentPosition</span><span class="p">({</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nx">maximumAge</span><span class="o">:</span><span class="w"> </span><span class="kt">10000</span><span class="p">,</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="nx">allowStale</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span><span class="p">,</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span><span class="nx">timeout</span><span class="o">:</span><span class="w"> </span><span class="kt">30</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="p">});</span>
+</code></pre></div>
 <h3 id="desiredaccuracy">desiredAccuracy<a class="headerlink" href="#desiredaccuracy" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nx">desiredAccuracy?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nx">desiredAccuracy?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
 </code></pre></div>
 <p>Accuracy threshold in meters. The SDK stops sampling as soon as it
-receives a location with <code>accuracy ≤ desiredAccuracy</code> and returns it
-immediately. Defaults to <a href="../GeoConfig/#stationaryradius">GeoConfig.stationaryRadius</a>.</p>
+receives a location with <code>accuracy ≤ desiredAccuracy</code> that is also no
+older than <code>maximumAge</code>, and returns it immediately. With the default
+<code>maximumAge</code> of <code>0</code>, no location ends the call early: it collects all its
+<code>samples</code>. Otherwise <code>desiredAccuracy</code> is a target: the call returns the
+best location it has even when that misses it. Defaults to
+<a href="../GeoConfig/#stationaryradius">GeoConfig.stationaryRadius</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This value is a <strong>stopping threshold</strong>, not a hardware accuracy setting.
@@ -15485,18 +15542,25 @@ The SDK always requests locations at <a href="../DesiredAccuracy/#high">DesiredA
 the native API regardless of this value.</p>
 </div>
 <h3 id="extras">extras<a class="headerlink" href="#extras" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nx">extras?</span><span class="o">:</span><span class="w"> </span><span class="kt">Record</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">any</span><span class="o">&gt;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nx">extras?</span><span class="o">:</span><span class="w"> </span><span class="kt">Record</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">any</span><span class="o">&gt;</span><span class="p">;</span>
 </code></pre></div>
 <p>Optional key-value metadata to attach to the returned location. Merged
 with any configured <a href="../PersistenceConfig/#extras">PersistenceConfig.extras</a> before persisting
 or uploading to <a href="../HttpConfig/#url">HttpConfig.url</a>.</p>
 <h3 id="maximumage">maximumAge<a class="headerlink" href="#maximumage" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nx">maximumAge?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nx">maximumAge?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
 </code></pre></div>
-<p>Accept the most recently recorded location if it is no older than this
-value in <strong>milliseconds</strong>. Default <code>0</code> (always fetch a fresh fix).</p>
+<p>Age in <strong>milliseconds</strong> up to which a location ends the call at once.
+Default <code>0</code>: the call always waits for new locations, which an iOS
+Simulator with a fixed location never sends (see
+<a href="../BackgroundGeolocation/#getcurrentposition">BackgroundGeolocation.getCurrentPosition</a>).</p>
+<p>A location no older than <code>maximumAge</code> that also meets <code>desiredAccuracy</code>
+is returned immediately, whether the device fixed it before the call or
+during it. Otherwise <code>maximumAge</code> is a target, not a limit: with
+<code>allowStale: true</code> (the default), the call can still return an older
+location at the <code>timeout</code>. Set <code>allowStale: false</code> to make it a limit.</p>
 <h3 id="persist">persist<a class="headerlink" href="#persist" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nx">persist?</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nx">persist?</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
 </code></pre></div>
 <p>Whether to persist the returned location to the SDK's SQLite database and
 upload it to <a href="../HttpConfig/#url">HttpConfig.url</a>.</p>
@@ -15550,16 +15614,28 @@ the SDK is enabled <strong>and</strong> <code>persistMode</code> includes the lo
 <p>Setting <a href="../PersistenceConfig/#maxrecordstopersist">PersistenceConfig.maxRecordsToPersist</a> to <code>0</code> disables all
 persistence, overriding even an explicit <code>persist: true</code>.</p>
 <h3 id="samples">samples<a class="headerlink" href="#samples" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nx">samples?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nx">samples?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
 </code></pre></div>
-<p>Maximum number of location samples to collect before returning the most
-accurate result. Default <code>3</code>. Only the final selected location is persisted.</p>
+<p>Number of new locations to collect before returning the most accurate of
+them. Default <code>3</code>. Only the returned location is persisted.</p>
+<p>A location the device fixed before the call is not a sample, even when the
+OS delivers it as a new one: the last known location, often seconds or
+minutes old, typically arrives first. When fewer than <code>samples</code> new
+locations arrive before the <code>timeout</code>, the call returns the best of those.</p>
+<h5 id="android">Android<a class="headerlink" href="#android" title="Permanent link">&para;</a></h5>
+<p>With Approximate location only, the SDK collects a single sample. With
+<code>allowStale: true</code> (the default), a location fixed before the call counts
+as that sample.</p>
 <h3 id="timeout">timeout<a class="headerlink" href="#timeout" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nx">timeout?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nx">timeout?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
 </code></pre></div>
-<p>Maximum time in <strong>seconds</strong> to wait for a location fix. Defaults to <a href="../GeoConfig/#locationtimeout">GeoConfig.locationTimeout</a> (<code>60</code>).</p>
-<p>If the timeout expires before a satisfactory location is found, the
-Promise rejects with a <a href="../LocationError/">LocationError</a>.</p>
+<p>Maximum time in <strong>seconds</strong> to wait for new locations. Defaults to
+<a href="../GeoConfig/#locationtimeout">GeoConfig.locationTimeout</a> (<code>60</code>).</p>
+<p>At the timeout, the call returns the best new location it received. With
+none, it returns the last known location, whatever its age, if the SDK
+has one (unless <code>allowStale</code> is <code>false</code>): check the returned location's
+<code>timestamp</code>. With nothing to return, the Promise rejects with a
+<a href="../LocationError/">LocationError</a> (<code>408</code>).</p>
 
 
 

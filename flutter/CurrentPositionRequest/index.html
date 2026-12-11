@@ -15247,15 +15247,21 @@
 <p>All fields are optional. The SDK always requests location from the native
 API at maximum accuracy (<a href="../DesiredAccuracy/#high">DesiredAccuracy.High</a>), regardless of the
 <code>desiredAccuracy</code> threshold set here.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">final</span><span class="w"> </span><span class="n">location</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">BackgroundGeolocation</span><span class="p">.</span><span class="n">getCurrentPosition</span><span class="p">({</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nl">timeout:</span><span class="w"> </span><span class="m">30</span><span class="p">,</span><span class="w">          </span><span class="c1">// seconds before giving up</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nl">maximumAge:</span><span class="w"> </span><span class="m">5000</span><span class="p">,</span><span class="w">     </span><span class="c1">// accept a cached fix up to 5000 ms old</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nl">desiredAccuracy:</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w">  </span><span class="c1">// stop sampling when accuracy ≤ 10 m</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="nl">samples:</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w">           </span><span class="c1">// take up to 3 samples and pick the best</span>
+<p>The call returns at once a location that meets both <code>desiredAccuracy</code> and
+<code>maximumAge</code>. Otherwise it collects up to <code>samples</code> new locations and
+returns the best of them. A location the device fixed before the call, such
+as the last known location the OS often delivers first, is never one of
+those samples. By default (<code>allowStale: true</code>) the call still returns such a
+location at the <code>timeout</code>, whatever its age, when no new one arrived.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">final</span><span class="w"> </span><span class="n">location</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">BackgroundGeolocation</span><span class="p">.</span><span class="n">getCurrentPosition</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nl">timeout:</span><span class="w"> </span><span class="m">30</span><span class="p">,</span><span class="w">          </span><span class="c1">// seconds to wait for new locations</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nl">maximumAge:</span><span class="w"> </span><span class="m">5000</span><span class="p">,</span><span class="w">     </span><span class="c1">// return at once a location ≤ 5000 ms old...</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nl">desiredAccuracy:</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w">  </span><span class="c1">// ...that is accurate to 10 m or better</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="nl">samples:</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w">           </span><span class="c1">// otherwise sample up to 3 new locations, return the best</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="nl">extras:</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="nl">route_id:</span><span class="w"> </span><span class="m">123</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="s2">&quot;route_id&quot;</span><span class="o">:</span><span class="w"> </span><span class="m">123</span>
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">  </span><span class="p">}</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">});</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">);</span>
 </code></pre></div>
 
 

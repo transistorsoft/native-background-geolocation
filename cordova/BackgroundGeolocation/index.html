@@ -6473,7 +6473,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#ios_2" class="md-nav__link">
+  <a href="#ios_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         iOS
@@ -16885,7 +16885,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#ios_2" class="md-nav__link">
+  <a href="#ios_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         iOS
@@ -17769,6 +17769,36 @@ accuracy. The location is persisted to SQLite and posted to
 occurs, the promise rejects with a <a href="../LocationError/">LocationError</a>.</p>
 <h5 id="options">Options<a class="headerlink" href="#options" title="Permanent link">&para;</a></h5>
 <p>See <a href="../CurrentPositionRequest/">CurrentPositionRequest</a>.</p>
+<h5 id="how-the-location-is-chosen">How the location is chosen<a class="headerlink" href="#how-the-location-is-chosen" title="Permanent link">&para;</a></h5>
+<p>The SDK returns at once a location that meets both <code>desiredAccuracy</code> and
+<code>maximumAge</code>, whether the device fixed it before the call or during it.
+Otherwise it collects up to <code>samples</code> new locations and returns the best
+of them. A location the device fixed before the call, such as the last
+known location the OS often delivers first, is never one of those samples.</p>
+<p>At the <code>timeout</code>, the call returns the best new location it received.
+With none, it returns the last known location, whatever its age, if the
+SDK has one. Set <code>allowStale: false</code> to refuse a location fixed before
+the call that is older than <code>maximumAge</code>; the call then rejects with a
+timeout error (<code>408</code>) instead.</p>
+<h5 id="ios_1">iOS<a class="headerlink" href="#ios_1" title="Permanent link">&para;</a></h5>
+<p>When iOS reports an error during the call, such as
+<code>kCLErrorLocationUnknown</code>, and no location follows within 5 seconds, the
+call ends then as it would at its <code>timeout</code>. With nothing to return, it
+rejects with iOS's error rather than <code>408</code>.</p>
+<p>On the iOS Simulator, a fixed location (a custom location, or
+<code>xcrun simctl location &lt;device&gt; set</code>) sends no new locations: the call
+receives only the one the Simulator already has, from before the call.
+With the default <code>maximumAge: 0</code>, the call waits out its whole <code>timeout</code>
+before it returns that location. Pass a <code>maximumAge</code> long enough to
+accept it, or play a route such as City Run
+(<code>xcrun simctl location &lt;device&gt; run "City Run"</code>), which sends new
+locations. Devices keep delivering new locations.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>With the default <code>allowStale: true</code>, the returned location can be older
+than <code>maximumAge</code>, by minutes or more. Check its <code>timestamp</code>, or set
+<code>allowStale: false</code>.</p>
+</div>
 <h5 id="error-codes_1">Error Codes<a class="headerlink" href="#error-codes_1" title="Permanent link">&para;</a></h5>
 <p>See <a href="../LocationError/">LocationError</a>.</p>
 <div class="admonition note">
@@ -17788,10 +17818,10 @@ identically to the fully-permissioned SDK; in the background, Android
 throttles location delivery to unpromoted apps — expect slower fixes,
 fewer samples, or a timeout.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">location</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">BackgroundGeolocation</span><span class="p">.</span><span class="nx">getCurrentPosition</span><span class="p">({</span>
-<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">  </span><span class="nx">timeout</span><span class="o">:</span><span class="w"> </span><span class="kt">30</span><span class="p">,</span><span class="w">          </span><span class="c1">// 30 second timeout to fetch location</span>
-<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">  </span><span class="nx">maximumAge</span><span class="o">:</span><span class="w"> </span><span class="kt">5000</span><span class="p">,</span><span class="w">     </span><span class="c1">// Accept the last-known-location if not older than 5000 ms.</span>
-<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="w">  </span><span class="nx">desiredAccuracy</span><span class="o">:</span><span class="w"> </span><span class="kt">10</span><span class="p">,</span><span class="w">  </span><span class="c1">// Try to fetch a location with an accuracy of `10` meters.</span>
-<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="w">  </span><span class="nx">samples</span><span class="o">:</span><span class="w"> </span><span class="kt">3</span><span class="p">,</span><span class="w">           </span><span class="c1">// How many location samples to attempt.</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">  </span><span class="nx">timeout</span><span class="o">:</span><span class="w"> </span><span class="kt">30</span><span class="p">,</span><span class="w">          </span><span class="c1">// Seconds to wait for new locations.</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">  </span><span class="nx">maximumAge</span><span class="o">:</span><span class="w"> </span><span class="kt">5000</span><span class="p">,</span><span class="w">     </span><span class="c1">// Return at once a location no older than 5000 ms...</span>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="w">  </span><span class="nx">desiredAccuracy</span><span class="o">:</span><span class="w"> </span><span class="kt">10</span><span class="p">,</span><span class="w">  </span><span class="c1">// ...that is accurate to 10 meters or better.</span>
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="w">  </span><span class="nx">samples</span><span class="o">:</span><span class="w"> </span><span class="kt">3</span><span class="p">,</span><span class="w">           </span><span class="c1">// Otherwise sample up to 3 new locations; return the best.</span>
 <a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="w">  </span><span class="nx">extras</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w">             </span><span class="c1">// Custom meta-data.</span>
 <a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="w">    </span><span class="s2">&quot;route_id&quot;</span><span class="o">:</span><span class="w"> </span><span class="mf">123</span>
 <a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a><span class="w">  </span><span class="p">}</span>
@@ -18109,7 +18139,7 @@ require it.</p>
 <a href="../GeoConfig/#usesignificantchangesonly">GeoConfig.useSignificantChangesOnly</a>), <code>watchPosition</code> remains
 foreground-service-bound and is reliable only while the app is in the
 foreground.</p>
-<h5 id="ios_1">iOS<a class="headerlink" href="#ios_1" title="Permanent link">&para;</a></h5>
+<h5 id="ios_2">iOS<a class="headerlink" href="#ios_2" title="Permanent link">&para;</a></h5>
 <p><code>watchPosition</code> continues running in the background, preventing iOS from
 suspending your app. Remove the subscription in your app's suspend handler
 to avoid draining the battery.</p>
@@ -18367,7 +18397,7 @@ request can still show the system dialog, and with
 <a href="../AuthorizationStatus/#deniedalways">AuthorizationStatus.DeniedAlways</a> once Android permanently denies the
 permission (two user denials) — after that, only the device's app-settings
 screen can restore it.</p>
-<h4 id="ios_2">iOS<a class="headerlink" href="#ios_2" title="Permanent link">&para;</a></h4>
+<h4 id="ios_3">iOS<a class="headerlink" href="#ios_3" title="Permanent link">&para;</a></h4>
 <p>The motion permission is one-shot — iOS never re-prompts. A user denial rejects
 with <a href="../AuthorizationStatus/#deniedalways">AuthorizationStatus.DeniedAlways</a>: the state is permanent and only
 the Settings app can restore it (the motion form never rejects with plain
@@ -18474,7 +18504,7 @@ purpose of your request.</p>
 with <code>stopBackgroundTask</code>. Your callback receives a <code>taskId</code> which
 you must pass to <code>stopBackgroundTask</code> when finished — always call it,
 even if an error occurs, to avoid hanging the background task.</p>
-<h5 id="ios_3">iOS<a class="headerlink" href="#ios_3" title="Permanent link">&para;</a></h5>
+<h5 id="ios_4">iOS<a class="headerlink" href="#ios_4" title="Permanent link">&para;</a></h5>
 <p>Uses <a href="https://developer.apple.com/documentation/uikit/uiapplication/1623031-beginbackgroundtaskwithexpiratio"><code>beginBackgroundTaskWithExpirationHandler</code></a>.
 iOS provides exactly <strong>180 seconds</strong> of background time. The SDK
 automatically stops the task before the OS force-kills the app.</p>
@@ -18522,7 +18552,7 @@ the task.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-80-1" name="__codelineno-80-1" href="#__codelineno-80-1"></a><span class="nx">playSound</span><span class="p">(</span><span class="nx">soundId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
 </code></pre></div>
 <p>Play a system sound.</p>
-<h5 id="ios_4">iOS<a class="headerlink" href="#ios_4" title="Permanent link">&para;</a></h5>
+<h5 id="ios_5">iOS<a class="headerlink" href="#ios_5" title="Permanent link">&para;</a></h5>
 <p>Provide a numeric <code>SystemSoundID</code>.</p>
 <h5 id="android_4">Android<a class="headerlink" href="#android_4" title="Permanent link">&para;</a></h5>
 <p>Provide a sound name string.</p>
@@ -18545,7 +18575,7 @@ recognition performance degrades significantly.</p>
 uploads.</p>
 <p><strong>See also</strong>
 - <code>onPowerSaveChange</code> to subscribe to future changes.</p>
-<h5 id="ios_5">iOS<a class="headerlink" href="#ios_5" title="Permanent link">&para;</a></h5>
+<h5 id="ios_6">iOS<a class="headerlink" href="#ios_6" title="Permanent link">&para;</a></h5>
 <p>Power Saving mode is enabled manually in <strong>Settings → Battery</strong> or via an
 automatic OS prompt.</p>
 <p><img alt="" src="https://dl.dropboxusercontent.com/s/lz3zl2jg4nzstg3/Screenshot%202017-09-19%2010.34.21.png?dl=1" /></p>

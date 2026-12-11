@@ -16677,7 +16677,7 @@ independent of the device's motion sensors.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="c1">// Not available in native Kotlin API</span>
 </code></pre></div>
 <h3 id="getcurrentposition">getCurrentPosition<a class="headerlink" href="#getcurrentposition" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">getCurrentPosition</span><span class="p">(</span><span class="w"> </span><span class="n">timeout</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">30</span><span class="p">,</span><span class="w"> </span><span class="n">desiredAccuracy</span><span class="p">:</span><span class="w"> </span><span class="kt">Double</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.0</span><span class="p">,</span><span class="w"> </span><span class="n">maximumAge</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">samples</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="n">persist</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">extras</span><span class="p">:</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Any</span><span class="o">&gt;?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">getCurrentPosition</span><span class="p">(</span><span class="w"> </span><span class="n">timeout</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">30</span><span class="p">,</span><span class="w"> </span><span class="n">desiredAccuracy</span><span class="p">:</span><span class="w"> </span><span class="kt">Double</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.0</span><span class="p">,</span><span class="w"> </span><span class="n">maximumAge</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">samples</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="n">persist</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">extras</span><span class="p">:</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Any</span><span class="o">&gt;?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">allowStale</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">)</span>
 </code></pre></div>
 <p>Retrieve the current <a href="../LocationEvent/">LocationEvent</a>.</p>
 <p>Instructs the SDK to fetch a single location at maximum power and
@@ -16686,6 +16686,36 @@ accuracy. The location is persisted to SQLite and posted to
 occurs, the promise rejects with a <code>LocationError</code>.</p>
 <h5 id="options">Options<a class="headerlink" href="#options" title="Permanent link">&para;</a></h5>
 <p>See <code>CurrentPositionRequest</code>.</p>
+<h5 id="how-the-location-is-chosen">How the location is chosen<a class="headerlink" href="#how-the-location-is-chosen" title="Permanent link">&para;</a></h5>
+<p>The SDK returns at once a location that meets both <code>desiredAccuracy</code> and
+<code>maximumAge</code>, whether the device fixed it before the call or during it.
+Otherwise it collects up to <code>samples</code> new locations and returns the best
+of them. A location the device fixed before the call, such as the last
+known location the OS often delivers first, is never one of those samples.</p>
+<p>At the <code>timeout</code>, the call returns the best new location it received.
+With none, it returns the last known location, whatever its age, if the
+SDK has one. Set <code>allowStale: false</code> to refuse a location fixed before
+the call that is older than <code>maximumAge</code>; the call then rejects with a
+timeout error (<code>408</code>) instead.</p>
+<h5 id="ios_1">iOS<a class="headerlink" href="#ios_1" title="Permanent link">&para;</a></h5>
+<p>When iOS reports an error during the call, such as
+<code>kCLErrorLocationUnknown</code>, and no location follows within 5 seconds, the
+call ends then as it would at its <code>timeout</code>. With nothing to return, it
+rejects with iOS's error rather than <code>408</code>.</p>
+<p>On the iOS Simulator, a fixed location (a custom location, or
+<code>xcrun simctl location &lt;device&gt; set</code>) sends no new locations: the call
+receives only the one the Simulator already has, from before the call.
+With the default <code>maximumAge: 0</code>, the call waits out its whole <code>timeout</code>
+before it returns that location. Pass a <code>maximumAge</code> long enough to
+accept it, or play a route such as City Run
+(<code>xcrun simctl location &lt;device&gt; run "City Run"</code>), which sends new
+locations. Devices keep delivering new locations.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>With the default <code>allowStale: true</code>, the returned location can be older
+than <code>maximumAge</code>, by minutes or more. Check its <code>timestamp</code>, or set
+<code>allowStale: false</code>.</p>
+</div>
 <h5 id="error-codes_1">Error Codes<a class="headerlink" href="#error-codes_1" title="Permanent link">&para;</a></h5>
 <p>See <code>LocationError</code>.</p>
 <div class="admonition note">
@@ -16943,7 +16973,7 @@ require it.</p>
 <a href="../GeolocationConfig/#usesignificantchangesonly">GeolocationConfig.useSignificantChangesOnly</a>), <code>watchPosition</code> remains
 foreground-service-bound and is reliable only while the app is in the
 foreground.</p>
-<h5 id="ios_1">iOS<a class="headerlink" href="#ios_1" title="Permanent link">&para;</a></h5>
+<h5 id="ios_2">iOS<a class="headerlink" href="#ios_2" title="Permanent link">&para;</a></h5>
 <p><code>watchPosition</code> continues running in the background, preventing iOS from
 suspending your app. Remove the subscription in your app's suspend handler
 to avoid draining the battery.</p>
