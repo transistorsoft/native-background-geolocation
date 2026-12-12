@@ -14829,17 +14829,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#show" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        show
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#showignorebatteryoptimizations" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -15379,17 +15368,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#show" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        show
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#showignorebatteryoptimizations" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -15481,21 +15459,8 @@ or automatically when the battery drops below a configured threshold.</p>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kd">val</span><span class="w"> </span><span class="nv">isPowerSaveMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bgGeo</span><span class="p">.</span><span class="na">deviceSettings</span><span class="p">.</span><span class="na">isPowerSaveMode</span>
 </code></pre></div>
-<h3 id="show">show<a class="headerlink" href="#show" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">open</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">action</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="kt">Boolean</span>
-</code></pre></div>
-<p><span class="platform-badge platform-badge--android">Android only</span> Execute a previously prepared <a href="../DeviceSettingsRequest/">DeviceSettingsRequest</a> to open the
-target settings screen.</p>
-<p>Resolves <code>true</code> if the redirect was attempted.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">bgGeo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BGGeo</span><span class="p">.</span><span class="na">instance</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kd">val</span><span class="w"> </span><span class="nv">powerRequest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bgGeo</span><span class="p">.</span><span class="na">deviceSettings</span><span class="p">.</span><span class="na">requestPowerManager</span><span class="p">()</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">powerRequest</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">powerRequest</span><span class="p">.</span><span class="na">seen</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="n">bgGeo</span><span class="p">.</span><span class="na">deviceSettings</span><span class="p">.</span><span class="na">showPowerManager</span><span class="p">()</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="p">}</span>
-</code></pre></div>
 <h3 id="showignorebatteryoptimizations">showIgnoreBatteryOptimizations<a class="headerlink" href="#showignorebatteryoptimizations" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">showIgnoreBatteryOptimizations</span><span class="p">():</span><span class="w"> </span><span class="kt">Boolean</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">showIgnoreBatteryOptimizations</span><span class="p">():</span><span class="w"> </span><span class="kt">Boolean</span>
 </code></pre></div>
 <p><span class="platform-badge platform-badge--android">Android only</span> Prepare a request to show the Android <em>Ignore Battery Optimizations</em>
 settings screen.</p>
@@ -15525,7 +15490,7 @@ wrap calls to <a href="./#show">DeviceSettings.show</a> in a <code>try/catch</co
 - <code>show</code></p>
 </div>
 <h3 id="showpowermanager">showPowerManager<a class="headerlink" href="#showpowermanager" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">showPowerManager</span><span class="p">():</span><span class="w"> </span><span class="kt">Boolean</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">showPowerManager</span><span class="p">():</span><span class="w"> </span><span class="kt">Boolean</span>
 </code></pre></div>
 <p><span class="platform-badge platform-badge--android">Android only</span> Prepare a request to show a vendor-specific Power Manager settings screen
 (Huawei, Xiaomi, Vivo, Oppo, etc.).</p>

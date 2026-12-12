@@ -16361,7 +16361,7 @@ no longer needed:</p>
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="n">http</span><span class="p">.</span><span class="na">autoSync</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="p">}</span>
 <a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">bgGeo</span><span class="p">.</span><span class="na">enabled</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">bgGeo</span><span class="p">.</span><span class="na">state</span><span class="p">.</span><span class="na">enabled</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="n">bgGeo</span><span class="p">.</span><span class="na">start</span><span class="p">()</span>
 <a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="p">}</span>
 </code></pre></div>
@@ -16636,8 +16636,9 @@ receive the current authorization state on each app launch.</p>
 <a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="w">            </span><span class="n">Log</span><span class="p">.</span><span class="na">d</span><span class="p">(</span><span class="n">TAG</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;- Location always granted&quot;</span><span class="p">)</span>
 <a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a><span class="w">        </span><span class="n">PermissionStatus</span><span class="p">.</span><span class="na">WHEN_IN_USE</span><span class="w"> </span><span class="o">-&gt;</span>
 <a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a><span class="w">            </span><span class="n">Log</span><span class="p">.</span><span class="na">d</span><span class="p">(</span><span class="n">TAG</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;- Location WhenInUse granted&quot;</span><span class="p">)</span>
-<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a><span class="p">}</span>
+<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a><span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{}</span><span class="w">  </span><span class="c1">// DENIED_ALWAYS is reported for the motion permission only</span>
+<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a><span class="p">}</span>
 </code></pre></div>
 <p>providerchange</p>
 <h3 id="onschedule">onSchedule<a class="headerlink" href="#onschedule" title="Permanent link">&para;</a></h3>
@@ -16952,12 +16953,12 @@ tracking session.</p>
 <a id="__codelineno-48-2" name="__codelineno-48-2" href="#__codelineno-48-2"></a><span class="c1">// Later when you want to stop the Scheduler (e.g., user logout)</span>
 <a id="__codelineno-48-3" name="__codelineno-48-3" href="#__codelineno-48-3"></a><span class="kd">val</span><span class="w"> </span><span class="nv">bgGeo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BGGeo</span><span class="p">.</span><span class="na">instance</span>
 <a id="__codelineno-48-4" name="__codelineno-48-4" href="#__codelineno-48-4"></a><span class="n">bgGeo</span><span class="p">.</span><span class="na">stopSchedule</span><span class="p">()</span>
-<a id="__codelineno-48-5" name="__codelineno-48-5" href="#__codelineno-48-5"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">bgGeo</span><span class="p">.</span><span class="na">enabled</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-48-5" name="__codelineno-48-5" href="#__codelineno-48-5"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">bgGeo</span><span class="p">.</span><span class="na">state</span><span class="p">.</span><span class="na">enabled</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-48-6" name="__codelineno-48-6" href="#__codelineno-48-6"></a><span class="w">    </span><span class="n">bgGeo</span><span class="p">.</span><span class="na">stop</span><span class="p">()</span>
 <a id="__codelineno-48-7" name="__codelineno-48-7" href="#__codelineno-48-7"></a><span class="p">}</span>
 </code></pre></div>
 <h3 id="watchposition">watchPosition<a class="headerlink" href="#watchposition" title="Permanent link">&para;</a></h3>
-<p><code>fun watchPosition( interval: Long = 1000, timeout: Int = 60, persist: Boolean = false, extras: Map&lt;String, Any&gt;? = null, success: (</code><a href="../LocationEvent/"><code>LocationEvent</code></a><code>) -&gt; Unit, failure: (Int) -&gt; Unit )</code></p>
+<p><code>fun watchPosition( interval: Long = 1000, timeout: Int = 60, persist: Boolean? = null, extras: Map&lt;String, Any&gt;? = null, success: (</code><a href="../LocationEvent/"><code>LocationEvent</code></a><code>) -&gt; Unit, failure: (Int) -&gt; Unit )</code></p>
 <p>Start a continuous stream of location updates.</p>
 <p>Each location is persisted to SQLite (when the SDK is <a href="../State/#enabled">State.enabled</a>)
 and posted to <a href="../HttpConfig/#url">HttpConfig.url</a> if HTTP is configured. Returns a
@@ -17034,10 +17035,11 @@ to avoid draining the battery.</p>
 <h3 id="state">state<a class="headerlink" href="#state" title="Permanent link">&para;</a></h3>
 <p><code>val state:</code><a href="../State/"><code>State</code></a></p>
 <p>Read-only snapshot of the SDK's current runtime state.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bgGeo</span><span class="p">.</span><span class="na">state</span>
-<a id="__codelineno-58-2" name="__codelineno-58-2" href="#__codelineno-58-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">state</span><span class="p">.</span><span class="na">enabled</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">isMoving</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-58-3" name="__codelineno-58-3" href="#__codelineno-58-3"></a><span class="w">    </span><span class="n">Log</span><span class="p">.</span><span class="na">d</span><span class="p">(</span><span class="n">TAG</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Tracking in motion, odometer: </span><span class="si">${</span><span class="n">state</span><span class="p">.</span><span class="na">odometer</span><span class="si">}</span><span class="s">&quot;</span><span class="p">)</span>
-<a id="__codelineno-58-4" name="__codelineno-58-4" href="#__codelineno-58-4"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">bgGeo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BGGeo</span><span class="p">.</span><span class="na">instance</span>
+<a id="__codelineno-58-2" name="__codelineno-58-2" href="#__codelineno-58-2"></a><span class="kd">val</span><span class="w"> </span><span class="nv">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bgGeo</span><span class="p">.</span><span class="na">state</span>
+<a id="__codelineno-58-3" name="__codelineno-58-3" href="#__codelineno-58-3"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">state</span><span class="p">.</span><span class="na">enabled</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">isMoving</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-58-4" name="__codelineno-58-4" href="#__codelineno-58-4"></a><span class="w">    </span><span class="n">Log</span><span class="p">.</span><span class="na">d</span><span class="p">(</span><span class="n">TAG</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Tracking in motion, odometer: </span><span class="si">${</span><span class="n">state</span><span class="p">.</span><span class="na">odometer</span><span class="si">}</span><span class="s">&quot;</span><span class="p">)</span>
+<a id="__codelineno-58-5" name="__codelineno-58-5" href="#__codelineno-58-5"></a><span class="p">}</span>
 </code></pre></div>
 <h3 id="store">store<a class="headerlink" href="#store" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">store</span>
