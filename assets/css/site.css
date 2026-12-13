@@ -684,13 +684,22 @@ h1 .platform-badge { font-size: 0.5rem; }
 /* ── Primary nav icons (Home / Setup / Examples) — pure CSS via ::before ──
    Positional selectors within .md-nav[data-md-level="1"] work for both
    active (href="./") and non-active states. Child order is fixed by
-   _static_nav_entries: 1=Home  2=Setup  3=Examples                         */
+   _static_nav_entries: 1=Home  2=Setup  3=Examples
+
+   The Help list is longer: 4=AI Assistants (MCP)  5=License Agreement, from
+   _HELP_NAV in generate_mkdocs.py. Those two are keyed on the link's target, and
+   on their place in the list only while they are the open page, because Material
+   rewrites the open page's own link to "./". A new Help entry needs its rule here
+   and moves the places after it: tests/test_wo_229_mcp_page.py fails until both
+   are done.                                                                  */
 
 .md-sidebar--primary .md-nav[data-md-level="1"] > ul > li:nth-child(1) > a.md-nav__link::before,
 .md-sidebar--primary .md-nav[data-md-level="1"] > ul > li:nth-child(2) > a.md-nav__link::before,
 .md-sidebar--primary .md-nav[data-md-level="1"] > ul > li:nth-child(3) > a.md-nav__link::before,
+.md-sidebar--primary .md-nav[data-md-level="1"] > ul > li > a.md-nav__link[href$="mcp/"]::before,
 .md-sidebar--primary .md-nav[data-md-level="1"] > ul > li > a.md-nav__link[href$="license/"]::before,
-.md-sidebar--primary .md-nav[data-md-level="1"] > ul > li:nth-child(4) > a.md-nav__link--active::before {
+.md-sidebar--primary .md-nav[data-md-level="1"] > ul > li:nth-child(4) > a.md-nav__link--active::before,
+.md-sidebar--primary .md-nav[data-md-level="1"] > ul > li:nth-child(5) > a.md-nav__link--active::before {
     content: "";
     display: inline-block;
     width: 0.85em;
@@ -726,11 +735,20 @@ h1 .platform-badge { font-size: 0.5rem; }
             mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m18 16 4-4-4-4'/%3E%3Cpath d='m6 8-4 4 4 4'/%3E%3Cpath d='m14.5 4-5 16'/%3E%3C/svg%3E");
 }
 
-/* License Agreement — scale icon. Keyed on the link target (non-active state) plus the
-   Help list's 4th item when active (Material rewrites the active link's href to "./").
-   Platform sidebars have at most 3 level-1 items, so the positional half cannot leak. */
-.md-sidebar--primary .md-nav[data-md-level="1"] > ul > li > a.md-nav__link[href$="license/"]::before,
+/* AI Assistants (MCP) — bot icon (Lucide). Keyed on the link target (non-active state)
+   plus the Help list's 4th item when active (Material rewrites the active link's href
+   to "./"). Platform sidebars have at most 3 level-1 links, so the positional half
+   cannot leak. */
+.md-sidebar--primary .md-nav[data-md-level="1"] > ul > li > a.md-nav__link[href$="mcp/"]::before,
 .md-sidebar--primary .md-nav[data-md-level="1"] > ul > li:nth-child(4) > a.md-nav__link--active::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 8V4H8'/%3E%3Crect width='16' height='12' x='4' y='8' rx='2'/%3E%3Cpath d='M2 14h2'/%3E%3Cpath d='M20 14h2'/%3E%3Cpath d='M15 13v2'/%3E%3Cpath d='M9 13v2'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 8V4H8'/%3E%3Crect width='16' height='12' x='4' y='8' rx='2'/%3E%3Cpath d='M2 14h2'/%3E%3Cpath d='M20 14h2'/%3E%3Cpath d='M15 13v2'/%3E%3Cpath d='M9 13v2'/%3E%3C/svg%3E");
+}
+
+/* License Agreement — scale icon. As the entry above: the link target, plus the Help
+   list's 5th item when active. */
+.md-sidebar--primary .md-nav[data-md-level="1"] > ul > li > a.md-nav__link[href$="license/"]::before,
+.md-sidebar--primary .md-nav[data-md-level="1"] > ul > li:nth-child(5) > a.md-nav__link--active::before {
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18'/%3E%3Cpath d='m19 8 3 8a5 5 0 0 1-6 0zV7'/%3E%3Cpath d='M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1'/%3E%3Cpath d='m5 8 3 8a5 5 0 0 1-6 0zV7'/%3E%3Cpath d='M7 21h10'/%3E%3C/svg%3E");
             mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18'/%3E%3Cpath d='m19 8 3 8a5 5 0 0 1-6 0zV7'/%3E%3Cpath d='M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1'/%3E%3Cpath d='m5 8 3 8a5 5 0 0 1-6 0zV7'/%3E%3Cpath d='M7 21h10'/%3E%3C/svg%3E");
 }
