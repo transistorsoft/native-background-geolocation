@@ -107,6 +107,10 @@ Software Agencies, Fleet Tracking, Field Service, Delivery & Logistics, Workforc
 - **Location Filter** - Fine-tune location accuracy with a configurable filter pipeline — smooth GPS noise and set minimum accuracy thresholds.
 - **Odometer &amp; Trip Metrics** - Built-in distance tracking, speed, and heading — no extra code required. Reset the odometer at trip start and read it at any time.
 
+## For AI coding assistants
+
+- [MCP server](https://docs.transistorsoft.com/help/mcp/) — `npx -y @transistorsoft/background-geolocation-mcp` gives an assistant this API reference in the project's own language (TypeScript, Dart, Kotlin, Swift), a redacted digest of an SDK log, and a check of the project's native setup
+
 ## Licensing
 
 - [Purchase](https://docs.transistorsoft.com/purchase/) — commercial license required for production. Per-platform, perpetual, 1-year updates included.
