@@ -117,6 +117,7 @@
   var SETUP_HEADING_ICONS = {
     // Common — all platforms
     'Installation':                                               'package',
+    'AI Assistants (MCP) (optional)':                             'bot',
     'Configure your license':                                     'key-round',
     'License key':                                                'key-round',
     'Example':                                                    'code-2',
