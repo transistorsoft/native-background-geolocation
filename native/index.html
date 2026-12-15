@@ -15453,6 +15453,21 @@
 </tr>
 </tbody>
 </table>
+<p>With CocoaPods, add Transistor Software's specs repo and CocoaPods trunk at the top of your <code>Podfile</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">source</span><span class="w"> </span><span class="s1">&#39;https://github.com/transistorsoft/Specs.git&#39;</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">source</span><span class="w"> </span><span class="s1">&#39;https://cdn.cocoapods.org/&#39;</span>
+</code></pre></div>
+<p>CocoaPods trunk has accepted no new versions since December 2, 2026, so TSLocationManager is published to Transistor
+Software's own specs repo. Keep both lines: once a Podfile names a source, CocoaPods stops adding trunk by itself, and
+the pods your app gets from trunk would go missing. Without the first line, <code>pod install</code> fails with <em>None of your spec
+sources contain a spec satisfying the dependency: <code>TSLocationManager</code></em>.</p>
+<p><strong>Upgrading from an earlier version:</strong> your <code>Podfile.lock</code> still holds a TSLocationManager from trunk (4.9.1 or older),
+so <code>pod install</code> fails with <em>CocoaPods could not find compatible versions for pod "TSLocationManager"</em>. Its last line
+blames a higher minimum deployment target, which is not the cause here. Run this once, in the folder that holds the
+Podfile:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pod<span class="w"> </span>update<span class="w"> </span>TSLocationManager
+</code></pre></div>
+<p>If you added a <code>pod 'TSLocationManager', :podspec =&gt; '…'</code> line to get TSLocationManager 4.10.0, remove it.</p>
 <p>Detailed setup instructions live in each language section — see <a href="../swift/setup/">Swift Setup</a> or <a href="../kotlin/setup/">Kotlin Setup</a>.</p>
 <h2 id="license">License<a class="headerlink" href="#license" title="Permanent link">&para;</a></h2>
 <p>A single license unlocks <strong>both iOS and Android</strong> keys for one app identifier. Purchase at <a href="https://shop.transistorsoft.com">shop.transistorsoft.com</a> — generate one key bound to your iOS <code>bundleIdentifier</code> and one bound to your Android <code>applicationId</code> from the Customer Dashboard.</p>

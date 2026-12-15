@@ -5874,10 +5874,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#swift-package-manager-and-cocoapods" class="md-nav__link">
+  <a href="#swift-package-manager" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Swift Package Manager and CocoaPods
+        Swift Package Manager
       
     </span>
   </a>
@@ -15591,10 +15591,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#swift-package-manager-and-cocoapods" class="md-nav__link">
+  <a href="#swift-package-manager" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Swift Package Manager and CocoaPods
+        Swift Package Manager
       
     </span>
   </a>
@@ -15817,11 +15817,12 @@ and CocoaPods then refuses the SDK ("required a higher minimum deployment target
 </code></pre></div>
 <p>cordova-ios copies this preference into the project when it creates the iOS platform, so after changing it, remove
 and re-add the platform: <code>cordova platform rm ios &amp;&amp; cordova platform add ios</code>.</p>
-<h3 id="swift-package-manager-and-cocoapods">Swift Package Manager and CocoaPods<a class="headerlink" href="#swift-package-manager-and-cocoapods" title="Permanent link">&para;</a></h3>
-<p>On <strong>cordova-ios 8</strong> the plugin is a Swift package: Xcode resolves <code>native-background-geolocation</code> and
-<code>transistor-background-fetch</code> from GitHub at build time, with no CocoaPods step for this plugin. On <strong>cordova-ios 7</strong>
-it installs the <code>TSLocationManager</code> pod instead. With <code>cordova-plugin-background-fetch</code> 7.4.0 or later, both plugins
-use the same package manager on either version, so the app links one TSBackgroundFetch.</p>
+<h3 id="swift-package-manager">Swift Package Manager<a class="headerlink" href="#swift-package-manager" title="Permanent link">&para;</a></h3>
+<p>The plugin requires <strong>cordova-ios 8</strong>, which builds it as a Swift package: Xcode resolves
+<code>native-background-geolocation</code> and <code>transistor-background-fetch</code> from GitHub at build time, with no CocoaPods step for
+this plugin. On <strong>cordova-ios 7</strong>, <code>cordova plugin add</code> installs 5.6.1, the last version built with CocoaPods. With
+<code>cordova-plugin-background-fetch</code> 7.4.0 or later, both plugins are Swift packages, so the app links one
+TSBackgroundFetch.</p>
 <h3 id="configxml-license-key_1"><code>config.xml</code> — License key<a class="headerlink" href="#configxml-license-key_1" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nt">&lt;platform</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;ios&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="nt">&lt;config-file</span><span class="w"> </span><span class="na">parent=</span><span class="s">&quot;TSLocationManagerLicense&quot;</span><span class="w"> </span><span class="na">target=</span><span class="s">&quot;*-Info.plist&quot;</span><span class="nt">&gt;</span>
