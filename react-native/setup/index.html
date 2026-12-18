@@ -644,21 +644,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#cocoapods" class="md-nav__link">
+  <a href="#dependency-manager" class="md-nav__link">
     <span class="md-ellipsis">
       
-        CocoaPods
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#swift-package-manager-react-native-088-or-later" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Swift Package Manager (React Native 0.88 or later)
+        Dependency manager
       
     </span>
   </a>
@@ -15665,21 +15654,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#cocoapods" class="md-nav__link">
+  <a href="#dependency-manager" class="md-nav__link">
     <span class="md-ellipsis">
       
-        CocoaPods
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#swift-package-manager-react-native-088-or-later" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Swift Package Manager (React Native 0.88 or later)
+        Dependency manager
       
     </span>
   </a>
@@ -15918,10 +15896,46 @@ Need to test a release build? <a href="https://transistorsoft.com/shop/trials/ne
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="nt">&lt;/application&gt;</span>
 </code></pre></div>
 <h3 id="ios-setup">iOS Setup<a class="headerlink" href="#ios-setup" title="Permanent link">&para;</a></h3>
-<h4 id="cocoapods">CocoaPods<a class="headerlink" href="#cocoapods" title="Permanent link">&para;</a></h4>
+<h4 id="dependency-manager">Dependency manager<a class="headerlink" href="#dependency-manager" title="Permanent link">&para;</a></h4>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Swift Package Manager</label><label for="__tabbed_3_2">CocoaPods</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Requires <strong>React Native 0.88 or later</strong>, where Swift Package Manager app mode is still experimental. It replaces
+CocoaPods for the whole app. The plugin ships <code>ios/Package.swift</code>, so the autolinker uses it as it is. To move an
+existing CocoaPods app:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>npx<span class="w"> </span>react-native<span class="w"> </span>spm<span class="w"> </span>add<span class="w"> </span>--deintegrate
+</code></pre></div>
+<p>Your app's iOS deployment target must be 15.0 or later. Use one package manager for the whole app:
+react-native-background-fetch 4.5.0 and later ships its own <code>Package.swift</code>, so both plugins share one
+TSBackgroundFetch. Expo apps stay on CocoaPods.</p>
+<p>Xcode resolves two Swift packages from GitHub at build time. Allowlist these hosts if you build behind a proxy or
+firewall:</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Minimum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/transistorsoft/native-background-geolocation"><code>transistorsoft/native-background-geolocation</code></a></td>
+<td><code>4.10.0</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/transistorsoft/transistor-background-fetch"><code>transistorsoft/transistor-background-fetch</code></a></td>
+<td><code>4.2.1</code></td>
+</tr>
+</tbody>
+</table>
+<p>To go back to CocoaPods, run <code>npx react-native spm deinit</code>, restore <code>ios/Podfile</code> from version control, then run
+<code>pod install</code>. <code>spm add --deintegrate</code> removed React Native's lines from the Podfile, and <code>spm deinit</code> doesn't put
+them back. Reverting all of <code>ios/</code> with git does the same.</p>
+</div>
+<div class="tabbed-block">
 <p>At the top of <code>ios/Podfile</code>, add Transistor Software's specs repo and CocoaPods trunk:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">source</span><span class="w"> </span><span class="s1">&#39;https://github.com/transistorsoft/Specs.git&#39;</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">source</span><span class="w"> </span><span class="s1">&#39;https://cdn.cocoapods.org/&#39;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">source</span><span class="w"> </span><span class="s1">&#39;https://github.com/transistorsoft/Specs.git&#39;</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">source</span><span class="w"> </span><span class="s1">&#39;https://cdn.cocoapods.org/&#39;</span>
 </code></pre></div>
 <p>CocoaPods trunk has accepted no new versions since December 2, 2026, so TSLocationManager is published to Transistor
 Software's own specs repo. Keep both lines: once a Podfile names a source, CocoaPods stops adding trunk by itself, and
@@ -15931,24 +15945,15 @@ sources contain a spec satisfying the dependency: <code>TSLocationManager</code>
 so <code>pod install</code> fails with <em>CocoaPods could not find compatible versions for pod "TSLocationManager"</em>. Its last line
 blames a higher minimum deployment target, which is not the cause here. Run this once, in the folder that holds the
 Podfile:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pod<span class="w"> </span>update<span class="w"> </span>TSLocationManager
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>pod<span class="w"> </span>update<span class="w"> </span>TSLocationManager
 </code></pre></div>
 <p>If you added a <code>pod 'TSLocationManager', :podspec =&gt; '…'</code> line to get TSLocationManager 4.10.0, remove it.</p>
 <p>Then install the pods:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">cd</span><span class="w"> </span>ios<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pod<span class="w"> </span>install
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">cd</span><span class="w"> </span>ios<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pod<span class="w"> </span>install
 </code></pre></div>
-<h4 id="swift-package-manager-react-native-088-or-later">Swift Package Manager <em>(React Native 0.88 or later)</em><a class="headerlink" href="#swift-package-manager-react-native-088-or-later" title="Permanent link">&para;</a></h4>
-<p>React Native's Swift Package Manager app mode (experimental in React Native) replaces CocoaPods. The plugin
-ships <code>ios/Package.swift</code>, so the autolinker uses it as it is:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>npx<span class="w"> </span>react-native<span class="w"> </span>spm<span class="w"> </span>add<span class="w"> </span>--deintegrate<span class="w">   </span><span class="c1"># an existing CocoaPods app</span>
-</code></pre></div>
-<p>Xcode resolves <code>native-background-geolocation</code> and <code>transistor-background-fetch</code> from GitHub at build time.
-Your app's iOS deployment target must be 15.0 or later. Use one package manager for the whole app:
-react-native-background-fetch 4.5.0 and later ships its own <code>Package.swift</code>, so both plugins share one
-TSBackgroundFetch. Expo apps stay on CocoaPods.</p>
-<p>To go back to CocoaPods, run <code>npx react-native spm deinit</code>, restore <code>ios/Podfile</code> from version control,
-then run <code>pod install</code>. <code>spm add --deintegrate</code> removed React Native's lines from the Podfile, and
-<code>spm deinit</code> doesn't put them back. Reverting all of <code>ios/</code> with git does the same.</p>
+</div>
+</div>
+</div>
 <h4 id="background-modes">Background Modes<a class="headerlink" href="#background-modes" title="Permanent link">&para;</a></h4>
 <p>In Xcode, select your target → <strong>Signing &amp; Capabilities</strong> → <strong>+ Capability</strong> → <strong>Background Modes</strong>.
 Enable:</p>
@@ -15997,7 +16002,7 @@ Override only for a specific reason (a version conflict with another plugin, or
 pinning an exact release).</p>
 </div>
 <p>If you do need to override, set the ext var in your root <code>build.gradle</code>:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">build.gradle.kts</label><label for="__tabbed_3_2">build.gradle</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">build.gradle.kts</label><label for="__tabbed_4_2">build.gradle</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1">// Only if overriding — otherwise omit and use the plugin default.</span>
@@ -16034,7 +16039,7 @@ pinning an exact release).</p>
 </tbody>
 </table>
 <h4 id="androidappbuildgradle"><code>android/app/build.gradle</code><a class="headerlink" href="#androidappbuildgradle" title="Permanent link">&para;</a></h4>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">build.gradle.kts</label><label for="__tabbed_4_2">build.gradle</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">build.gradle.kts</label><label for="__tabbed_5_2">build.gradle</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">android</span><span class="w"> </span><span class="p">{</span>
