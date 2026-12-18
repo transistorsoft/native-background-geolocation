@@ -15454,13 +15454,19 @@
 </tbody>
 </table>
 <p>With CocoaPods, add Transistor Software's specs repo and CocoaPods trunk at the top of your <code>Podfile</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">source</span><span class="w"> </span><span class="s1">&#39;https://github.com/transistorsoft/Specs.git&#39;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">source</span><span class="w"> </span><span class="s1">&#39;https://specs.transistorsoft.com/&#39;</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">source</span><span class="w"> </span><span class="s1">&#39;https://cdn.cocoapods.org/&#39;</span>
 </code></pre></div>
 <p>CocoaPods trunk has accepted no new versions since December 2, 2026, so TSLocationManager is published to Transistor
 Software's own specs repo. Keep both lines: once a Podfile names a source, CocoaPods stops adding trunk by itself, and
 the pods your app gets from trunk would go missing. Without the first line, <code>pod install</code> fails with <em>None of your spec
 sources contain a spec satisfying the dependency: <code>TSLocationManager</code></em>.</p>
+<p><code>https://specs.transistorsoft.com/</code> is a CocoaPods CDN, like trunk's: <code>pod</code> downloads only the index files and podspecs
+it needs instead of cloning a git repo.</p>
+<p><strong>Already using <code>source 'https://github.com/transistorsoft/Specs.git'</code>?</strong> It serves the same podspecs and keeps
+working. To move to the CDN, which is faster on CI and fresh machines, replace that line with the one above and run
+<code>pod update TSLocationManager TSBackgroundFetch</code> once. Don't list both: <code>pod</code> then sees every version twice and prints
+<em>Found multiple specifications</em>.</p>
 <p><strong>Upgrading from an earlier version:</strong> your <code>Podfile.lock</code> still holds a TSLocationManager from trunk (4.9.1 or older),
 so <code>pod install</code> fails with <em>CocoaPods could not find compatible versions for pod "TSLocationManager"</em>. Its last line
 blames a higher minimum deployment target, which is not the cause here. Run this once, in the folder that holds the
