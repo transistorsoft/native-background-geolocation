@@ -16781,10 +16781,14 @@ persisted configuration and merges your supplied <a href="../Config/">Config</a>
 See <a href="../Config/#reset">Config.reset</a> for finer control over this behaviour.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Call <code>ready</code> once per app launch from your application root — not inside a
-component or behind a UI action. On iOS, the OS can relaunch your app in
-the background when the device starts moving; if <code>ready</code> is not called in
-that path, tracking will not resume.</p>
+<p>Call <code>ready</code> every time your app launches, as early as you can — not behind a
+UI action, or in a screen the user has to open. On iOS, the OS can relaunch
+your app in the background when the device starts moving; if <code>ready</code> is not
+called in that path, tracking will not resume.</p>
+<p>In React Native, call <code>ready</code> from an effect in your root component, not at
+the top level of <code>index.js</code>. Android can close your app's screen while its
+JavaScript keeps running. When the user reopens the app, your listeners
+receive no events until <code>ready</code> is called again.</p>
 <p><strong>See also</strong>
 - <a href="../Config/#reset">Config.reset</a>
 - <code>setConfig</code></p>
